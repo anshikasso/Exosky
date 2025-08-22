@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExoVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Model-Viewer for 3D GLB Models -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- PAGE 1: Landing Page -->
+    <div class="page" id="page1">
+        <div class="container">
+            <div class="space-background"></div>
+            <div class="logo">
+                <span class="logo-exo">Exo</span><span class="logo-verse">Verse</span>
+            </div>
+            <nav class="left-navigation">
+                <button class="nav-button" onclick="showPage2()">
+                    <span class="nav-text-main">DISCOVER</span>
+                    <span class="nav-text-sub">EXOPLANETS</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-single">Constellations</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-main">Draw your</span>
+                    <span class="nav-text-sub">Constellation</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Exoplanet Selection -->
+    <div class="page" id="page2" style="display: none;">
+        <div class="container">
+            <div class="space-background-page2"></div>
+            <div class="logo">
+                <span class="logo-exo">Exo</span><span class="logo-verse">Verse</span>
+            </div>
+            <nav class="top-navigation">
+                <button class="nav-button active">
+                    <span class="nav-text-main">DISCOVER</span>
+                    <span class="nav-text-sub">EXOPLANETS</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-single">Constellations</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-main">Draw your</span>
+                    <span class="nav-text-sub">Constellation</span>
+                </button>
+            </nav>
+            <main class="main-content">
+                <div class="question-banner">
+                    <h2>Which Exoplanet Would you like to Land On?</h2>
+                </div>
+                <div class="exoplanet-options">
+                    <button class="exoplanet-card" onclick="showPlanetView('trappist')">
+                        <span class="planet-name">TRAPPIST-1 e</span>
+                    </button>
+                    <button class="exoplanet-card" onclick="showPlanetView('proxima')">
+                        <span class="planet-name">Proxima Centauri b</span>
+                    </button>
+                    <button class="exoplanet-card" onclick="showPlanetView('kepler')">
+                        <span class="planet-name">Kepler-186 f</span>
+                    </button>
+                </div>
+            </main>
+            <button class="back-button" onclick="showPage1()">← Back to Home</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: 3D Planet View -->
+    <div class="page" id="page3" style="display: none;">
+        <div class="container">
+            <div class="space-background-planet"></div>
+            <div class="logo">
+                <span class="logo-exo">Exo</span><span class="logo-verse">Verse</span>
+            </div>
+            <nav class="top-navigation">
+                <button class="nav-button active">
+                    <span class="nav-text-main">DISCOVER</span>
+                    <span class="nav-text-sub">EXOPLANETS</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-single">Constellations</span>
+                </button>
+                <button class="nav-button">
+                    <span class="nav-text-main">Draw your</span>
+                    <span class="nav-text-sub">Constellation</span>
+                </button>
+            </nav>
+
+            <!-- Planet Info Header -->
+            <div class="planet-header">
+                <div class="planet-name-tag" id="planetNameTag">TRAPPIST-1 e</div>
+                <div class="stars-button">Stars</div>
+            </div>
+
+            <!-- 3D Planet Viewer -->
+            <div class="planet-viewer-container">
+                <model-viewer id="planetViewer" 
+                    alt="3D view of planet"
+                    camera-controls
+                    auto-rotate
+                    style="width:100%; height:500px; background: transparent;">
+                </model-viewer>
+            </div>
+            <!-- Planet Information Panel -->
+            <div class="planet-info-panel">
+                <div class="info-content" id="planetInfo">
+                    <h3>Planet Facts</h3>
+                    <div class="fact-item"><strong>Distance from Earth:</strong> <span id="distance">40 light-years</span></div>
+                    <div class="fact-item"><strong>Discovery Year:</strong> <span id="discoveryYear">2016</span></div>
+                    <div class="fact-item"><strong>Planet Type:</strong> <span id="planetType">Super Earth</span></div>
+                    <div class="fact-item"><strong>Orbital Period:</strong> <span id="orbitalPeriod">6.1 Earth days</span></div>
+                    <div class="fact-item"><strong>Host Star:</strong> <span id="hostStar">TRAPPIST-1</span></div>
+                    <div class="fact-item"><strong>Habitable Zone:</strong> <span id="habitableZone">Yes</span></div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <button class="back-button" onclick="showPage2()">← Back to Selection</button>
+            <button class="home-button" onclick="showPage1()">🏠 Home</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPlanet = 'trappist';
+
+        const planetData = {
+            trappist: {
+                name: "TRAPPIST-1 e",
+                distance: "40 light-years",
+                discoveryYear: "2016",
+                planetType: "Super Earth",
+                orbitalPeriod: "6.1 Earth days",
+                hostStar: "TRAPPIST-1",
+                habitableZone: "Yes",
+                modelUrl: "models/trappist.glb"
+            },
+            proxima: {
+                name: "Proxima Centauri b",
+                distance: "4.24 light-years",
+                discoveryYear: "2016",
+                planetType: "Terrestrial",
+                orbitalPeriod: "11.2 Earth days",
+                hostStar: "Proxima Centauri",
+                habitableZone: "Yes",
+                modelUrl: "models/proxima.glb"
+            },
+            kepler: {
+                name: "Kepler-186 f",
+                distance: "500 light-years",
+                discoveryYear: "2014",
+                planetType: "Super Earth",
+                orbitalPeriod: "130 Earth days",
+                hostStar: "Kepler-186",
+                habitableZone: "Yes",
+                modelUrl: "models/kepler.glb"
+            }
+        };
+
+        function showPage1() {
+            document.getElementById('page1').style.display = 'block';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'none';
+        }
+
+        function showPage2() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            document.getElementById('page3').style.display = 'none';
+        }
+
+        function showPage3() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'block';
+        }
+
+        function showPlanetView(planetId) {
+            currentPlanet = planetId;
+            updatePlanetView();
+            showPage3();
+        }
+
+        function updatePlanetView() {
+            const planet = planetData[currentPlanet];
+
+            // Update text info
+            document.getElementById('planetNameTag').textContent = planet.name;
+            document.getElementById('distance').textContent = planet.distance;
+            document.getElementById('discoveryYear').textContent = planet.discoveryYear;
+            document.getElementById('planetType').textContent = planet.planetType;
+            document.getElementById('orbitalPeriod').textContent = planet.orbitalPeriod;
+            document.getElementById('hostStar').textContent = planet.hostStar;
+            document.getElementById('habitableZone').textContent = planet.habitableZone;
+
+            // Update the 3D model
+            const viewer = document.getElementById('planetViewer');
+            viewer.src = planet.modelUrl;
+        }
+    </script>
+</body>
+</html>
